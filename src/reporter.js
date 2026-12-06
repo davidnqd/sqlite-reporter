@@ -10,6 +10,7 @@
 // with the error it wrote to stderr.
 
 import { relative, resolve } from "node:path";
+import { stripVTControlCharacters } from "node:util";
 import { dbPath, openRun, pruneRunFiles, redactor } from "./store.js";
 import { MAX_SHOWN, causeOf, errorDetail, errorLine, failureLine, loadErrorLine, summaryLine, withoutNodeFrames } from "./format.js";
 
@@ -58,7 +59,8 @@ export default async function* reporter(source) {
         // stderr names the file as given on the command line, test events by its absolute path.
         const fileKey = data.file ? resolve(project, data.file) : null;
         const kept = stderr.get(fileKey) ?? "";
-        if (fileKey && kept.length < MAX_STDERR) stderr.set(fileKey, (kept + data.message).slice(0, MAX_STDERR));
+        // Without colors: a runner on a color terminal sets FORCE_COLOR for its test files.
+        if (fileKey && kept.length < MAX_STDERR) stderr.set(fileKey, (kept + stripVTControlCharacters(data.message)).slice(0, MAX_STDERR));
         continue;
       }
       if (type !== "test:pass" && type !== "test:fail") continue;

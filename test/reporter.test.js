@@ -253,7 +253,8 @@ test("a failing todo test counts as todo, as in Node's own counts, and the run p
 });
 
 test("a file that fails to load reports the error it wrote, and reruns as a whole file", () => {
-  const { status, lines, db } = run(["load-error.js"]);
+  // As under a runner on a color terminal, which colors the file's stderr.
+  const { status, lines, db } = run(["load-error.js"], { FORCE_COLOR: "1" });
 
   const detail = cli(db, ["detail", "1", "1"]).lines;
 
@@ -265,6 +266,7 @@ test("a file that fails to load reports the error it wrote, and reruns as a whol
     "the frame that threw",
   );
   assert.equal(detail.filter((line) => line.includes("node:internal")).length, 1, "only the runner's own header line, no Node frames");
+  assert.ok(!detail.some((line) => line.includes("\x1b")), "no color codes");
   assert.equal(detail.at(-1), "rerun: node --test --test-reporter=spec 'fixtures/load-error.js'");
 });
 
