@@ -27,7 +27,7 @@
     "agents"
   ],
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test 'test/*.test.js'",
     "lint": "eslint .",
     "format": "prettier --write .",
     "verify": "npm run lint && prettier --check . && npm test",
