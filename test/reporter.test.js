@@ -265,7 +265,7 @@ test("a file that fails to load reports the error it wrote, and reruns as a whol
     detail.some((line) => line.includes("fixtures/load-error.js:4")),
     "the frame that threw",
   );
-  assert.equal(detail.filter((line) => line.includes("node:internal")).length, 1, "only the runner's own header line, no Node frames");
+  assert.ok(!detail.some((line) => /^\s*at .*node:/.test(line)), "no Node frames");
   assert.ok(!detail.some((line) => line.includes("\x1b")), "no color codes");
   assert.equal(detail.at(-1), "rerun: node --test --test-reporter=spec 'fixtures/load-error.js'");
 });

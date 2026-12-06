@@ -9,8 +9,9 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        # The oldest Node where node:sqlite is a release candidate, and the newest.
-        node: ["24.15", "latest"]
+        # The oldest Node where node:sqlite is a release candidate, and the current major
+        # ("latest" can resolve to a prerelease).
+        node: ["24.15", "26"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
