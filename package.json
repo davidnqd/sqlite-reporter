@@ -1,0 +1,42 @@
+{
+  "name": "sqlite-reporter",
+  "version": "0.0.1",
+  "description": "A node:test reporter that records every result in SQLite and prints only failures, with a CLI to fetch one failure's detail.",
+  "type": "module",
+  "license": "MIT",
+  "author": "David Duong (https://github.com/davidnqd)",
+  "engines": {
+    "node": "^24.15.0 || >=25.7.0"
+  },
+  "exports": {
+    ".": "./src/reporter.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "sqlite-reporter": "./bin/sqlite-reporter.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "LICENSE"
+  ],
+  "keywords": [
+    "node:test",
+    "test reporter",
+    "sqlite",
+    "agents"
+  ],
+  "scripts": {
+    "test": "node --test test/",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "verify": "npm run lint && prettier --check . && npm test",
+    "prepublishOnly": "npm run verify"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2"
+  }
+}
