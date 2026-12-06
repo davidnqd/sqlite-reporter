@@ -24,10 +24,8 @@ People benefit too: a failing run reads as a short list, and the full detail is 
 
 ## Install
 
-sqlite-reporter is not on npm yet. Use a local checkout:
-
 ```sh
-npm install --save-dev ../sqlite-reporter
+npm install --save-dev sqlite-reporter
 ```
 
 It needs Node.js 24.15 or later in the 24 line, or 25.7 or later: the versions where the built-in `node:sqlite` is a release candidate rather than experimental. It has no runtime dependencies.
